@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BingeBuddy - Premium Cinema Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Curtains -->
+    <div class="curtains-container">
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+    </div>
+
+    <!-- Falling Elements Background -->
+    <div id="falling-elements" class="falling-elements"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>BingeBuddy</h1>
+            </div>
+            <p class="tagline">Your personal cinema curator. Discover movies perfectly matched to your mood.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <h2>What are you in the mood for?</h2>
+                    <div class="mood-section">
+                        <h3>Select Your Vibe</h3>
+                        <div class="mood-grid">
+                            <button class="mood-btn" data-mood="happy">
+                                <i class="fas fa-laugh-beam"></i>
+                                <span>Happy</span>
+                            </button>
+                            <button class="mood-btn" data-mood="sad">
+                                <i class="fas fa-face-sad-tear"></i>
+                                <span>Sad</span>
+                            </button>
+                            <button class="mood-btn" data-mood="excited">
+                                <i class="fas fa-fire-alt"></i>
+                                <span>Excited</span>
+                            </button>
+                            <button class="mood-btn" data-mood="relaxed">
+                                <i class="fas fa-coffee"></i>
+                                <span>Relaxed</span>
+                            </button>
+                            <button class="mood-btn" data-mood="mysterious">
+                                <i class="fas fa-user-secret"></i>
+                                <span>Mysterious</span>
+                            </button>
+                            <button class="mood-btn" data-mood="romantic">
+                                <i class="fas fa-heart"></i>
+                                <span>Romantic</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="genre-section">
+                        <h3>Or Browse By Genre</h3>
+                        <div class="genre-grid">
+                            <button class="genre-btn" data-genre="action">Action</button>
+                            <button class="genre-btn" data-genre="comedy">Comedy</button>
+                            <button class="genre-btn" data-genre="drama">Drama</button>
+                            <button class="genre-btn" data-genre="horror">Horror</button>
+                            <button class="genre-btn" data-genre="romance">Romance</button>
+                            <button class="genre-btn" data-genre="sci-fi">Sci-Fi</button>
+                            <button class="genre-btn" data-genre="thriller">Thriller</button>
+                            <button class="genre-btn" data-genre="animation">Animation</button>
+                        </div>
+                    </div>
+
+                    <button class="search-btn" id="searchBtn" disabled>
+                        <i class="fas fa-ticket-alt"></i>
+                        Get Recommendations
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Section (Popcorn) -->
+            <section class="loading-section" id="loadingSection">
+                <div class="popcorn-container">
+                    <div class="bucket"></div>
+                    <div class="kernel k1"></div>
+                    <div class="kernel k2"></div>
+                    <div class="kernel k3"></div>
+                    <div class="kernel k4"></div>
+                    <div class="kernel k5"></div>
+                </div>
+                <p>Preparing your cinema experience...</p>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h2>Now Showing For You</h2>
+                    <button class="new-search-btn" id="newSearchBtn">
+                        <i class="fas fa-redo"></i> New Search
+                    </button>
+                </div>
+                <div class="movies-grid" id="moviesGrid">
+                    <!-- Movies injected via JS -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 BingeBuddy Cinema. Built for movie lovers.</p>
+        </footer>
+    </div>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="ai.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

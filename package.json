@@ -1,0 +1,24 @@
+{
+  "name": "binge-buddy",
+  "version": "2.0.0",
+  "description": "Premium Cinema-Themed Movie Recommender",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "movie",
+    "recommendation",
+    "cinema",
+    "web-app",
+    "javascript"
+  ],
+  "author": "BingeBuddy Team",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.2.0"
+  },
+  "dependencies": {}
+}
