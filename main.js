@@ -1,6 +1,4 @@
 // Embedded Movie Database
-
-// Embedded Movie Database
 const moviesDB = {
     happy: [
         {
@@ -356,6 +354,70 @@ function setupEventListeners() {
 
 
 
+function mapAiResultsToMovies(aiResults) {
+    return aiResults.map((item, idx) => ({
+        id: idx + 1000,
+        title: item.title || 'Unknown Title',
+        overview: item.reason || 'AI recommended pick.',
+        release_date: `${item.year || '2024'}-01-01`,
+        vote_average: 0,
+        genres: [item.genre || 'Movie'],
+        runtime: 0,
+        director: item.director || 'See details',
+        cast: Array.isArray(item.cast) ? item.cast : ['See details'],
+        trivia: item.trivia || '',
+        vibeScore: Math.min(99, Math.max(70, Number(item.vibeScore) || 82)),
+        whyThisForYou: item.whyThisForYou || item.reason || 'A strong match for your vibe.'
+    }));
+}
+
+function getOfflineMovies() {
+    if (currentSelection.mood && moviesDB[currentSelection.mood]) {
+        return moviesDB[currentSelection.mood].slice(0, 5);
+    }
+    if (currentSelection.genre && genreDB[currentSelection.genre]) {
+        return genreDB[currentSelection.genre].slice(0, 5);
+    }
+    return [];
+}
+
+function mapOfflineMoviesToCards(offlineMovies, vibeInput) {
+    return offlineMovies.map((movie, idx) => ({
+        id: movie.id || idx + 1,
+        title: movie.title || 'Unknown Title',
+        overview: movie.overview || 'A curated pick from our embedded cinema library.',
+        release_date: movie.release_date || '2024-01-01',
+        vote_average: movie.vote_average ?? 0,
+        genres: Array.isArray(movie.genres) ? movie.genres : ['Movie'],
+        runtime: movie.runtime || 0,
+        director: movie.director || 'See details',
+        cast: Array.isArray(movie.cast) ? movie.cast : ['See details'],
+        trivia: movie.trivia || '',
+        vibeScore: 80,
+        whyThisForYou: `${movie.overview || 'This film fits your selection.'} It aligns with your ${vibeInput} vibe from our offline collection.`
+    }));
+}
+
+function finishSearchDisplay(movies, startTime) {
+    applyMoodBoardTheme(movies);
+
+    const minLoadTime = 2500;
+    const elapsed = Date.now() - startTime;
+    const remainingTime = Math.max(0, minLoadTime - elapsed);
+
+    setTimeout(() => {
+        displayMovies(movies);
+        document.querySelector('.curtain-left').style.transform = 'translateX(-90%)';
+        document.querySelector('.curtain-right').style.transform = 'translateX(90%)';
+        loadingSection.style.display = 'none';
+        resultsSection.style.display = 'block';
+        setTimeout(() => {
+            resultsSection.style.opacity = '1';
+            resultsSection.style.transform = 'translateY(0)';
+        }, 50);
+    }, remainingTime);
+}
+
 async function handleSearch() {
     if (!currentSelection.mood && !currentSelection.genre) return;
 
@@ -365,60 +427,39 @@ async function handleSearch() {
 
     resetMoodBoardTheme();
 
-    // Show loading
     searchSection.style.display = 'none';
     loadingSection.style.display = 'flex';
     document.querySelector('.curtain-left').style.transform = 'translateX(0)';
     document.querySelector('.curtain-right').style.transform = 'translateX(0)';
 
-    const minLoadTime = 2500;
     const startTime = Date.now();
 
     try {
+        if (typeof getAIRecommendations !== 'function') {
+            throw new Error('ai.js did not load. Refresh the page.');
+        }
         const aiResults = await getAIRecommendations(vibeInput);
-
-        // Map AI fields to the existing card renderer schema
-        const movies = aiResults.map((item, idx) => ({
-            id: idx + 1000,
-            title: item.title || 'Unknown Title',
-            overview: item.reason || 'AI recommended pick.',
-            release_date: `${item.year || '2024'}-01-01`,
-            vote_average: 0,
-            genres: [item.genre || 'Movie'],
-            runtime: 0,
-            director: item.director || 'See details',
-            cast: Array.isArray(item.cast) ? item.cast : ['See details'],
-            trivia: item.trivia || '',
-            vibeScore: Math.min(99, Math.max(70, Number(item.vibeScore) || 82)),
-            whyThisForYou: item.whyThisForYou || item.reason || 'A strong match for your vibe.'
-        }));
-
-        applyMoodBoardTheme(movies);
-
-        // Wait for minimum load time then display
-        const elapsed = Date.now() - startTime;
-        const remainingTime = Math.max(0, minLoadTime - elapsed);
-
-        setTimeout(() => {
-            displayMovies(movies);
-            document.querySelector('.curtain-left').style.transform = 'translateX(-90%)';
-            document.querySelector('.curtain-right').style.transform = 'translateX(90%)';
-            loadingSection.style.display = 'none';
-            resultsSection.style.display = 'block';
-            setTimeout(() => {
-                resultsSection.style.opacity = '1';
-                resultsSection.style.transform = 'translateY(0)';
-            }, 50);
-        }, remainingTime);
-
+        const movies = mapAiResultsToMovies(aiResults);
+        finishSearchDisplay(movies, startTime);
     } catch (err) {
         console.error('AI recommendation error:', err);
-        showToast(`AI Error: ${err.message}`);
-        // Reset the UI since we don't have a fallback anymore
-        loadingSection.style.display = 'none';
-        searchSection.style.display = 'block';
-        document.querySelector('.curtain-left').style.transform = 'translateX(-90%)';
-        document.querySelector('.curtain-right').style.transform = 'translateX(90%)';
+        const offlineMovies = getOfflineMovies();
+        const isFileProtocol = window.location.protocol === 'file:';
+
+        if (offlineMovies.length > 0) {
+            const hint = isFileProtocol
+                ? ' Run: npm run dev — then open http://localhost:3000'
+                : '';
+            showToast(`AI unavailable — offline picks.${hint} (${err.message})`);
+            const movies = mapOfflineMoviesToCards(offlineMovies, vibeInput);
+            finishSearchDisplay(movies, startTime);
+        } else {
+            showToast(`AI Error: ${err.message}`);
+            loadingSection.style.display = 'none';
+            searchSection.style.display = 'block';
+            document.querySelector('.curtain-left').style.transform = 'translateX(-90%)';
+            document.querySelector('.curtain-right').style.transform = 'translateX(90%)';
+        }
     }
 }
 

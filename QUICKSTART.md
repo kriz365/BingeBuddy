@@ -1,70 +1,55 @@
 # 🚀 Quick Start Guide
 
-## Option 1: Try the App (No Setup Required)
+## Step 1: Get a Groq API Key
 
-1. **Open `demo.html`** in your web browser
-2. **Start exploring!** Select a mood or genre and see movie recommendations
-3. **Click on movies** to see fun facts and trivia
+1. Go to [console.groq.com](https://console.groq.com)
+2. Create a free account and generate an API key
+3. Open `ai.js` in any text editor
+4. Replace the existing key value with your own:
+   ```js
+   const GROQ_API_KEY = "your_groq_api_key_here";
+   ```
+5. Save the file
 
-## Option 2: Full Version with Real Data
+## Step 2: Install & Run
 
-### Step 1: Get TMDb API Key
-1. Go to [TMDb Settings](https://www.themoviedb.org/settings/api)
-2. Create a free account
-3. Request an API key (choose "Developer")
-4. Copy your API key
-
-### Step 2: Configure the App
-1. Open `script.js` in any text editor
-2. Replace `'YOUR_TMDB_API_KEY'` with your actual API key
-3. Save the file
-
-### Step 3: Run the App
-Choose one of these methods:
-
-**Method A: Direct Browser**
-- Double-click `index.html` to open in your browser
-
-**Method B: Python Server**
-```bash
-python -m http.server 8000
-# Then open http://localhost:8000
-```
-
-**Method C: Node.js (if you have npm)**
 ```bash
 npm install
-npm start
-# Then open http://localhost:8000
+npm run dev
 ```
 
-**Method D: Sample Data Version**
-```bash
-npm run sample
-# Then open http://localhost:8001
-```
+The app opens automatically at **http://localhost:3000**.
 
-## 🎯 What You Can Do
+> If port 3000 is busy, Vite picks the next available port — check the terminal output.
+
+## Step 3: Use the App
 
 1. **Select Your Mood**: Happy, Sad, Excited, Relaxed, Mysterious, or Romantic
 2. **Or Pick a Genre**: Action, Comedy, Drama, Horror, Romance, Sci-Fi, Thriller, or Animation
-3. **Browse Recommendations**: See curated movie suggestions
-4. **Discover Fun Facts**: Click any movie for interesting trivia
-
-## 🆘 Need Help?
-
-- **App not working?** Make sure you're opening `demo.html` (not `index.html`)
-- **Full version not working?** Check that your API key is correct in `script.js`
-- **Movies not loading?** Check your internet connection
-
-## 📱 Browser Compatibility
-
-Works best on:
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
+3. **Click "Get Recommendations"** — AI curates 5 movies for you
+4. **Click any card** to flip it and read why that movie matches your vibe
 
 ---
 
-**Ready to discover your next favorite movie? 🍿** 
+## 🎭 Just Want to Preview? (No Setup)
+
+**Option A** — Double-click `index.html` to open directly in your browser.
+- The page loads and works, but AI is disabled (browser security blocks API calls from local files).
+- You'll see **offline movie picks** from the embedded database instead.
+
+**Option B** — Open `demo.html` for a standalone demo variant (no API key needed).
+
+---
+
+## 🆘 Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| "AI unavailable — offline picks" toast | Make sure you're running `npm run dev`, not opening `index.html` directly |
+| API key errors | Verify your key at [console.groq.com](https://console.groq.com) and re-paste it in `ai.js` |
+| `npm install` fails | Make sure [Node.js](https://nodejs.org/) (v18+) is installed |
+| Port already in use | Vite auto-selects the next port — check terminal output |
+
+---
+
+**Ready to discover your next favorite movie? 🍿**
